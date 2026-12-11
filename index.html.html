@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ExploreLocal - Sustainable Local Tourism & Heritage Portal aligned with UN SDG 8 and SDG 11.">
+    <title>ExploreLocal — Sustainable Local Tourism &amp; Heritage Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           MODULE 3: CSS3 DESIGN TOKENS, BOX MODEL, THEMING & RESPONSIVE ARCHITECTURE
+           ========================================================================== */
+        :root {
+            --slate-deep: #0f172a;
+            --slate-mid: #1e293b;
+            --emerald: #059669;
+            --emerald-dark: #047857;
+            --emerald-soft: #ecfdf5;
+            --amber: #d97706;
+            --amber-hover: #b45309;
+            --amber-soft: #fffbeb;
+            --sand: #fefce8;
+
+            --bg-body: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f1f5f9;
+            --bg-glass: rgba(255, 255, 255, 0.88);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.10);
+            --shadow-lg: 0 24px 48px rgba(15, 23, 42, 0.22);
+
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 22px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Dark Heritage Theme Tokens */
+        [data-theme="dark"] {
+            --bg-body: #090d16;
+            --bg-surface: #111827;
+            --bg-subtle: #1e293b;
+            --bg-glass: rgba(17, 24, 39, 0.88);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --emerald-soft: rgba(5, 150, 105, 0.16);
+            --amber-soft: rgba(217, 119, 6, 0.16);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        h1, h2, .serif-heading {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* Glassmorphic Sticky Header & Navbar (Modules 1, 2, 3) */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--bg-glass);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 1.35rem;
+            letter-spacing: -0.3px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--emerald), var(--amber));
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        nav ul li a {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.88rem;
+            padding: 8px 13px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: var(--emerald);
+            color: #ffffff;
+        }
+
+        .icon-btn {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            border-color: var(--emerald);
+            color: var(--emerald);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.2rem;
+        }
+
+        /* Hero Banner with Animated SVG Scenic Artwork & Live Impact Counters */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, #0f172a 0%, #064e3b 55%, #065f46 100%);
+            color: #ffffff;
+            padding: 72px 24px 84px;
+            overflow: hidden;
+            margin-bottom: 42px;
+        }
+
+        .hero-grid {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 36px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .sdg-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .sdg-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            color: #fefce8;
+        }
+
+        .hero h1 {
+            font-size: 2.95rem;
+            font-weight: 800;
+            line-height: 1.14;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .hero h1 span {
+            color: #fbbf24;
+        }
+
+        .hero-lead {
+            font-size: 1.06rem;
+            color: #cbd5e1;
+            max-width: 600px;
+            margin-bottom: 28px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 34px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--amber), #ea580c);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 13px 26px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(217, 119, 6, 0.38);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+        }
+
+        .btn-emerald {
+            background: var(--emerald);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 13px 26px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(5, 150, 105, 0.35);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-emerald:hover {
+            background: var(--emerald-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 13px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        /* Animated Live Impact Counters */
+        .impact-counters {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: var(--radius-md);
+            padding: 16px 18px;
+            backdrop-filter: blur(8px);
+        }
+
+        .counter-item strong {
+            display: block;
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #34d399;
+            line-height: 1.2;
+        }
+
+        .counter-item span {
+            font-size: 0.78rem;
+            color: #e2e8f0;
+            font-weight: 500;
+        }
+
+        /* Hero Custom SVG Showcase Card */
+        .hero-visual {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-visual svg {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-md);
+            display: block;
+        }
+
+        @keyframes floatSun {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        @keyframes driftCloud {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(14px); }
+        }
+
+        .svg-sun { animation: floatSun 5s ease-in-out infinite; }
+        .svg-cloud { animation: driftCloud 8s ease-in-out infinite; }
+
+        /* Main Container & Section Cards */
+        main {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section.panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            margin-bottom: 36px;
+            box-shadow: var(--shadow-sm);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease, background-color 0.3s ease;
+        }
+
+        section.panel.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 26px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 16px;
+        }
+
+        .section-kicker {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--emerald);
+            margin-bottom: 4px;
+        }
+
+        .section-header h2 {
+            font-size: 1.85rem;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            max-width: 650px;
+        }
+
+        /* About Section + Aside */
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1.85fr 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .sdg-pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .pillar {
+            background: var(--bg-subtle);
+            border-left: 4px solid var(--emerald);
+            padding: 16px;
+            border-radius: var(--radius-sm);
+        }
+
+        .pillar h3 {
+            font-size: 0.98rem;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .pillar p {
+            font-size: 0.87rem;
+            color: var(--text-muted);
+        }
+
+        aside.quiz-widget {
+            background: linear-gradient(155deg, var(--slate-deep), var(--slate-mid));
+            color: #ffffff;
+            border-radius: var(--radius-md);
+            padding: 24px;
+            border: 1px solid #334155;
+            box-shadow: var(--shadow-md);
+        }
+
+        .quiz-badge {
+            display: inline-block;
+            background: var(--amber);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        aside.quiz-widget h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .quiz-question {
+            font-size: 0.92rem;
+            color: #e2e8f0;
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .quiz-opt-btn {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.86rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quiz-opt-btn:hover {
+            background: var(--emerald);
+            border-color: var(--emerald);
+        }
+
+        /* Attraction Explorer Filter & Search Controls */
+        .explorer-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-pill {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-pill:hover {
+            border-color: var(--emerald);
+        }
+
+        .filter-pill.active {
+            background: var(--emerald);
+            color: #ffffff;
+            border-color: var(--emerald);
+        }
+
+        .search-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-controls input,
+        .search-controls select {
+            padding: 8px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-surface);
+            color: var(--text-main);
+            font-size: 0.88rem;
+        }
+
+        /* Attraction Cards Grid */
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 24px;
+        }
+
+        article.exp-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        article.exp-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--emerald);
+        }
+
+        article.exp-card figure {
+            margin: 0;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        article.exp-card figure svg {
+            width: 100%;
+            height: 195px;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        article.exp-card:hover figure svg {
+            transform: scale(1.04);
+        }
+
+        .zoom-hint {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(15, 23, 42, 0.72);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        article.exp-card figcaption {
+            padding: 8px 16px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--bg-subtle);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .exp-body {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .exp-meta-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .cat-tag {
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        .dur-tag {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--amber);
+        }
+
+        .exp-body h3 {
+            font-size: 1.16rem;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .exp-body p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .exp-footer {
+            padding: 14px 20px;
+            background: var(--bg-subtle);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .exp-price {
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--text-main);
+        }
+
+        .btn-card {
+            background: var(--slate-deep);
+            color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] .btn-card {
+            background: var(--emerald);
+        }
+
+        .btn-card:hover {
+            background: var(--amber);
+        }
+
+        /* Packages Tariff Table & Add-On Preview Controls */
+        .table-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table caption {
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            background: var(--bg-subtle);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.92rem;
+        }
+
+        th {
+            background: var(--slate-deep);
+            color: #ffffff;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        th.sortable {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        th.sortable:hover {
+            background: var(--slate-mid);
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--bg-subtle);
+        }
+
+        tbody tr:hover {
+            background: var(--emerald-soft);
+        }
+
+        .badge-sched {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: var(--amber-soft);
+            color: var(--amber);
+        }
+
+        tfoot td {
+            background: var(--emerald-soft);
+            color: var(--emerald-dark);
+            font-weight: 600;
+            font-size: 0.86rem;
+        }
+
+        [data-theme="dark"] tfoot td {
+            color: #6ee7b7;
+        }
+
+        /* Booking Form & Real-Time Estimator (Module 2, 3, 4) */
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1.75fr 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        fieldset {
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 22px;
+            margin-bottom: 20px;
+            background: var(--bg-surface);
+        }
+
+        legend {
+            padding: 0 10px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: var(--emerald);
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        .field-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .field-box label {
+            font-size: 0.86rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .field-box input,
+        .field-box select,
+        .field-box textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-body);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.93rem;
+            transition: var(--transition);
+        }
+
+        .field-box input:focus,
+        .field-box select:focus,
+        .field-box textarea:focus {
+            outline: none;
+            border-color: var(--emerald);
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+        }
+
+        .guest-stepper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step-btn {
+            width: 40px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .step-btn:hover {
+            background: var(--emerald);
+            color: #ffffff;
+            border-color: var(--emerald);
+        }
+
+        .error-banner {
+            color: #dc2626;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .input-err {
+            border-color: #dc2626 !important;
+        }
+
+        .addon-checks {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .addon-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-subtle);
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        .addon-label:hover {
+            border-color: var(--emerald);
+        }
+
+        .addon-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .addon-price {
+            font-weight: 700;
+            color: var(--emerald);
+        }
+
+        /* Estimator Sidebar */
+        .estimator-box {
+            background: var(--bg-subtle);
+            border: 2px solid var(--emerald);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            position: sticky;
+            top: 86px;
+        }
+
+        .estimator-box h3 {
+            font-size: 1.15rem;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .bill-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.92rem;
+        }
+
+        .bill-discount {
+            color: var(--emerald);
+            font-weight: 700;
+            display: none;
+        }
+
+        .bill-total {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 2px dashed var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .saved-inquiries {
+            margin-top: 22px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 14px;
+        }
+
+        .saved-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .saved-header h4 {
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .saved-list {
+            list-style: none;
+            font-size: 0.82rem;
+            max-height: 190px;
+            overflow-y: auto;
+        }
+
+        .saved-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .saved-list li:last-child {
+            border-bottom: none;
+        }
+
+        .btn-del-tiny {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* FAQ Accordion (<details> & <summary>) */
+        .faq-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        details {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-surface);
+            overflow: hidden;
+        }
+
+        details[open] {
+            border-color: var(--emerald);
+        }
+
+        summary {
+            padding: 16px 20px;
+            font-weight: 700;
+            font-size: 0.96rem;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '+';
+            font-size: 1.3rem;
+            color: var(--emerald);
+            font-weight: 800;
+        }
+
+        details[open] summary::after {
+            content: '−';
+        }
+
+        .faq-body {
+            padding: 0 20px 18px;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* Modals (Itinerary, Lightbox, Voucher Receipt) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 13, 22, 0.78);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-dialog {
+            background: var(--bg-surface);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            max-width: 580px;
+            width: 100%;
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .itinerary-timeline {
+            list-style: none;
+            border-left: 2px solid var(--emerald);
+            margin: 14px 0 18px 8px;
+            padding-left: 18px;
+        }
+
+        .itinerary-timeline li {
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .itinerary-timeline li strong {
+            color: var(--emerald);
+            display: block;
+        }
+
+        /* Footer & Module 5 Cloud Deployment Status Panel */
+        footer {
+            background: var(--slate-deep);
+            color: #cbd5e1;
+            padding: 48px 24px 28px;
+            margin-top: 48px;
+            border-top: 4px solid var(--emerald);
+        }
+
+        .footer-cols {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 28px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        footer h3 {
+            color: #ffffff;
+            font-size: 1.08rem;
+            margin-bottom: 12px;
+        }
+
+        footer p {
+            font-size: 0.88rem;
+            margin-bottom: 8px;
+        }
+
+        footer a {
+            color: #fbbf24;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .deploy-panel {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            font-size: 0.8rem;
+        }
+
+        .status-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #34d399;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        .footer-bottom {
+            max-width: 1240px;
+            margin: 20px auto 0;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.84rem;
+            color: #94a3b8;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 960px) {
+            .hero-grid,
+            .about-layout,
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: inline-flex;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                order: 3;
+                padding-top: 10px;
+            }
+
+            nav.open {
+                display: block;
+            }
+
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            nav ul li a {
+                display: block;
+            }
+
+            .impact-counters {
+                grid-template-columns: 1fr;
+            }
+
+            section.panel {
+                padding: 24px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         MODULE 1 & 2: SEMANTIC HEADER & STICKY NAVIGATION BAR
+         ====================================================================== -->
+    <header id="top">
+        <div class="navbar">
+            <a href="#top" class="brand">
+                <span class="brand-icon">&#9968;</span>
+                <span>ExploreLocal</span>
+            </a>
+
+            <nav id="mainNav" aria-label="Primary Navigation">
+                <ul>
+                    <li><a href="#about" class="nav-link">About &amp; Quiz</a></li>
+                    <li><a href="#attractions" class="nav-link">Attraction Explorer</a></li>
+                    <li><a href="#packages" class="nav-link">Tariff Comparison</a></li>
+                    <li><a href="#booking" class="nav-link">Book &amp; Estimate</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Dark or Light Heritage Theme">
+                    <span id="themeIcon">&#9790;</span> <span id="themeText">Dark Mode</span>
+                </button>
+                <button type="button" class="icon-btn hamburger" onclick="toggleMobileMenu()" aria-label="Toggle Menu">&#9776;</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         HERO BANNER WITH ANIMATED SVG ARTWORK & LIVE IMPACT COUNTERS
+         ====================================================================== -->
+    <section class="hero" aria-label="ExploreLocal Hero Banner">
+        <div class="hero-grid">
+            <div>
+                <div class="sdg-badges">
+                    <span class="sdg-badge">&#9733; UN SDG 8: Decent Work &amp; Economic Growth</span>
+                    <span class="sdg-badge">&#9851; UN SDG 11: Sustainable Cities &amp; Communities</span>
+                </div>
+                <h1>Discover Living Heritage &amp; <span>Community-Led</span> Journeys</h1>
+                <p class="hero-lead">Skip commercial middlemen. Book curated architectural walks, hands-on artisan pottery workshops, and zero-plastic wetland trails directly with certified local hosts.</p>
+                <div class="hero-ctas">
+                    <a href="#attractions" class="btn-primary">Explore Experiences &rarr;</a>
+                    <a href="#booking" class="btn-ghost">Live Fare Calculator</a>
+                </div>
+
+                <!-- Animated Community Impact Counters -->
+                <div class="impact-counters">
+                    <div class="counter-item">
+                        <strong class="count-num" data-target="64">0</strong>
+                        <span>Local Artisans Supported</span>
+                    </div>
+                    <div class="counter-item">
+                        <strong class="count-num" data-target="420">0</strong>
+                        <span>Heritage Walks Hosted</span>
+                    </div>
+                    <div class="counter-item">
+                        <strong class="count-num" data-target="18">0</strong>
+                        <span>Zero-Plastic Eco Trails</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Multi-Layer Animated SVG Landscape Artwork -->
+            <div class="hero-visual">
+                <svg viewBox="0 0 500 340" role="img" aria-label="Illustrated Heritage Fort, Eco Hills and Sunlit River Landscape">
+                    <defs>
+                        <linearGradient id="heroSky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#0f172a"/>
+                            <stop offset="48%" stop-color="#b45309"/>
+                            <stop offset="100%" stop-color="#fde68a"/>
+                        </linearGradient>
+                        <linearGradient id="heroRiver" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#059669"/>
+                            <stop offset="100%" stop-color="#0284c7"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="500" height="340" fill="url(#heroSky)"/>
+                    <g class="svg-sun">
+                        <circle cx="370" cy="86" r="38" fill="#fef08a" opacity="0.92"/>
+                        <circle cx="370" cy="86" r="52" fill="#fde047" opacity="0.22"/>
+                    </g>
+                    <g class="svg-cloud" opacity="0.85">
+                        <ellipse cx="120" cy="70" rx="44" ry="15" fill="#fefce8"/>
+                        <ellipse cx="148" cy="64" rx="34" ry="14" fill="#fefce8"/>
+                    </g>
+                    <!-- Distant Hills -->
+                    <polygon points="0,235 120,135 255,235" fill="#065f46"/>
+                    <polygon points="180,235 335,120 500,235" fill="#047857"/>
+                    <!-- Heritage Fort Silhouette -->
+                    <rect x="95" y="160" width="170" height="75" fill="#92400e"/>
+                    <rect x="82" y="142" width="28" height="93" fill="#78350f"/>
+                    <rect x="250" y="142" width="28" height="93" fill="#78350f"/>
+                    <path d="M145,160 Q180,122 215,160 Z" fill="#d97706"/>
+                    <path d="M162,235 L162,190 Q180,172 198,190 L198,235 Z" fill="#451a03"/>
+                    <!-- River & Lush Foreground -->
+                    <rect y="235" width="500" height="105" fill="url(#heroRiver)"/>
+                    <path d="M0,268 Q140,248 280,272 T500,260 L500,340 L0,340 Z" fill="#064e3b"/>
+                    <circle cx="62" cy="252" r="22" fill="#10b981"/>
+                    <circle cx="435" cy="248" r="26" fill="#059669"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <main>
+
+        <!-- ==================================================================
+             SECTION 1: MISSION OVERVIEW & 3-CLICK TRIP PLANNER QUIZ WIDGET
+             ================================================================== -->
+        <section id="about" class="panel">
+            <div class="section-header">
+                <div>
+                    <span class="section-kicker">Module 1 &amp; 2 • Purpose &amp; Sustainability</span>
+                    <h2>Empowering Local Communities Through Responsible Travel</h2>
+                </div>
+                <p>Bridging the digital divide for small heritage operators, craft clusters, and ecological guides.</p>
+            </div>
+
+            <div class="about-layout">
+                <div>
+                    <p><strong>ExploreLocal</strong> replaces fragmented printed brochures with an interactive digital platform where visitors explore verified itineraries, inspect transparent per-person tariffs, and book directly with local hosts.</p>
+                    <div class="sdg-pillars">
+                        <div class="pillar">
+                            <h3>100% Direct Host Payout</h3>
+                            <p>Eliminating third-party commission fees ensures fair wages for guides and artisan families (SDG 8).</p>
+                        </div>
+                        <div class="pillar">
+                            <h3>Living Cultural Preservation</h3>
+                            <p>Every heritage pass funds stepwell restoration and traditional handloom apprenticeships (SDG 11).</p>
+                        </div>
+                        <div class="pillar">
+                            <h3>Zero-Plastic Eco Standards</h3>
+                            <p>Refillable copper hydration stations and bamboo cycling routes keep trails litter-free.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive 3-Click Trip Matcher Quiz Helper -->
+                <aside class="quiz-widget" aria-label="Interactive Trip Planner Quiz">
+                    <span class="quiz-badge">3-Click Trip Matcher</span>
+                    <h3>Find Your Ideal Tour</h3>
+                    <div id="quizContainer">
+                        <p class="quiz-question" id="quizQuestion">Step 1 of 3: What excites you most when traveling?</p>
+                        <div class="quiz-options" id="quizOptions">
+                            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('heritage')">&#127984; Ancient forts, royal architecture &amp; history</button>
+                            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('artisans')">&#127994; Hands-on pottery, weaving &amp; street food</button>
+                            <button type="button" class="quiz-opt-btn" onclick="answerQuiz('eco')">&#127795; Birdwatching, lakes &amp; organic farm lunches</button>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             SECTION 2: INTERACTIVE ATTRACTION EXPLORER & SVG LIGHTBOX GALLERY
+             ================================================================== -->
+        <section id="attractions" class="panel">
+            <div class="section-header">
+                <div>
+                    <span class="section-kicker">Module 2 &amp; 4 • Interactive Catalog &amp; Lightbox</span>
+                    <h2>Attraction Explorer &amp; Visual Heritage Gallery</h2>
+                </div>
+                <p>Filter by interest or duration, click any SVG artwork to open the Lightbox story viewer, or inspect hourly itineraries.</p>
+            </div>
+
+            <div class="explorer-toolbar">
+                <div class="filter-pills" role="tablist">
+                    <button type="button" class="filter-pill active" onclick="setCategoryFilter('all', this)">All Experiences</button>
+                    <button type="button" class="filter-pill" onclick="setCategoryFilter('heritage', this)">Heritage Walks</button>
+                    <button type="button" class="filter-pill" onclick="setCategoryFilter('artisans', this)">Artisan Workshops</button>
+                    <button type="button" class="filter-pill" onclick="setCategoryFilter('eco', this)">Eco-Trails</button>
+                </div>
+
+                <div class="search-controls">
+                    <input type="text" id="attractionSearch" placeholder="Search keyword (e.g. pottery, lake)..." oninput="applyAttractionFilters()">
+                    <select id="durationFilter" onchange="applyAttractionFilters()" aria-label="Filter by Duration">
+                        <option value="all">All Durations</option>
+                        <option value="half">Half Day (4 Hrs)</option>
+                        <option value="full">Full Day (7–8 Hrs)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="attractions-grid" id="attractionsGrid">
+                <!-- Experience Card 1 -->
+                <article class="exp-card" data-category="heritage" data-duration="half">
+                    <figure onclick="openLightbox(0)">
+                        <span class="zoom-hint">&#128269; Inspect Story</span>
+                        <svg viewBox="0 0 400 200" role="img" aria-label="Sandstone Fort & Acoustic Stepwell Illustration">
+                            <defs>
+                                <linearGradient id="gFort" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#d97706"/>
+                                    <stop offset="100%" stop-color="#fef3c7"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="400" height="200" fill="url(#gFort)"/>
+                            <circle cx="325" cy="52" r="24" fill="#fffbeb"/>
+                            <rect y="162" width="400" height="38" fill="#78350f"/>
+                            <rect x="70" y="82" width="260" height="80" fill="#b45309"/>
+                            <rect x="58" y="65" width="36" height="97" fill="#92400e"/>
+                            <rect x="306" y="65" width="36" height="97" fill="#92400e"/>
+                            <path d="M165,162 L165,112 Q200,86 235,112 L235,162 Z" fill="#451a03"/>
+                            <path d="M145,65 Q200,25 255,65 Z" fill="#f59e0b"/>
+                        </svg>
+                        <figcaption>Figure 1: 16th-Century Sandstone Fort &amp; Royal Stepwell</figcaption>
+                    </figure>
+                    <div class="exp-body">
+                        <div class="exp-meta-top">
+                            <span class="cat-tag">Heritage Walks</span>
+                            <span class="dur-tag">&#9201; Half Day (4 Hrs)</span>
+                        </div>
+                        <h3>Historic Fort &amp; Stepwell Walk</h3>
+                        <p>Uncover hidden acoustic chambers, carved sandstone arches, and royal rainwater harvesting engineering with a certified historian.</p>
+                    </div>
+                    <div class="exp-footer">
+                        <span class="exp-price">₹750 <small style="font-weight:500;color:var(--text-muted);">/ guest</small></span>
+                        <button type="button" class="btn-card" onclick="openItineraryModal(0)">View Full Itinerary</button>
+                    </div>
+                </article>
+
+                <!-- Experience Card 2 -->
+                <article class="exp-card" data-category="artisans" data-duration="full">
+                    <figure onclick="openLightbox(1)">
+                        <span class="zoom-hint">&#128269; Inspect Story</span>
+                        <svg viewBox="0 0 400 200" role="img" aria-label="Terracotta Pottery & Handloom Cluster Illustration">
+                            <defs>
+                                <linearGradient id="gCraft" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#0369a1"/>
+                                    <stop offset="100%" stop-color="#e0f2fe"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="400" height="200" fill="url(#gCraft)"/>
+                            <rect y="156" width="400" height="44" fill="#b45309"/>
+                            <polygon points="75,92 200,36 325,92" fill="#7c2d12"/>
+                            <rect x="95" y="92" width="210" height="64" fill="#fefce8"/>
+                            <ellipse cx="160" cy="140" rx="22" ry="17" fill="#ea580c"/>
+                            <ellipse cx="240" cy="138" rx="18" ry="21" fill="#c2410c"/>
+                            <rect x="188" y="110" width="24" height="46" fill="#78350f"/>
+                        </svg>
+                        <figcaption>Figure 2: Master Terracotta Pottery &amp; Indigo Handloom Guild</figcaption>
+                    </figure>
+                    <div class="exp-body">
+                        <div class="exp-meta-top">
+                            <span class="cat-tag">Artisan Workshops</span>
+                            <span class="dur-tag">&#9201; Full Day (8 Hrs)</span>
+                        </div>
+                        <h3>Culture, Craft &amp; Culinary Trail</h3>
+                        <p>Shape clay on a traditional kick-wheel, witness organic indigo dyeing, and sample authentic regional street delicacies.</p>
+                    </div>
+                    <div class="exp-footer">
+                        <span class="exp-price">₹1,500 <small style="font-weight:500;color:var(--text-muted);">/ guest</small></span>
+                        <button type="button" class="btn-card" onclick="openItineraryModal(1)">View Full Itinerary</button>
+                    </div>
+                </article>
+
+                <!-- Experience Card 3 -->
+                <article class="exp-card" data-category="eco" data-duration="full">
+                    <figure onclick="openLightbox(2)">
+                        <span class="zoom-hint">&#128269; Inspect Story</span>
+                        <svg viewBox="0 0 400 200" role="img" aria-label="Wetland Sanctuary & Bamboo Cycling Trail Illustration">
+                            <defs>
+                                <linearGradient id="gEco" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#059669"/>
+                                    <stop offset="100%" stop-color="#d1fae5"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="400" height="200" fill="url(#gEco)"/>
+                            <polygon points="35,144 125,62 215,144" fill="#065f46"/>
+                            <polygon points="165,144 270,52 375,144" fill="#047857"/>
+                            <rect y="142" width="400" height="58" fill="#0284c7"/>
+                            <path d="M35,166 Q125,156 215,166 T365,166" stroke="#bae6fd" stroke-width="3" fill="none"/>
+                            <circle cx="80" cy="126" r="18" fill="#10b981"/>
+                            <circle cx="325" cy="124" r="22" fill="#34d399"/>
+                        </svg>
+                        <figcaption>Figure 3: Migratory Wetland Sanctuary &amp; Organic Farm Trail</figcaption>
+                    </figure>
+                    <div class="exp-body">
+                        <div class="exp-meta-top">
+                            <span class="cat-tag">Eco-Trails</span>
+                            <span class="dur-tag">&#9201; Full Day (7 Hrs)</span>
+                        </div>
+                        <h3>Eco-Nature Reserve &amp; Lake Trail</h3>
+                        <p>Spot 90+ migratory wetland bird species at dawn, cycle along shaded bamboo paths, and enjoy a farm-to-table organic lunch.</p>
+                    </div>
+                    <div class="exp-footer">
+                        <span class="exp-price">₹2,100 <small style="font-weight:500;color:var(--text-muted);">/ guest</small></span>
+                        <button type="button" class="btn-card" onclick="openItineraryModal(2)">View Full Itinerary</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             SECTION 3: SORTABLE TOUR PACKAGES & TARIFF COMPARISON TABLE
+             ================================================================== -->
+        <section id="packages" class="panel">
+            <div class="section-header">
+                <div>
+                    <span class="section-kicker">Module 2 &amp; 3 • Tabular Tariff Comparison</span>
+                    <h2>Tour Packages &amp; Transparent Pricing Matrix</h2>
+                </div>
+                <p>Click column headers to sort by duration or tariff, or click "Select Package" to pre-load the live calculator.</p>
+            </div>
+
+            <div class="table-controls">
+                <div style="font-size: 0.88rem; color: var(--text-muted);">
+                    <strong>Tip:</strong> All tariffs include monument conservation fees, bottled spring water, and certified local guides.
+                </div>
+                <button type="button" class="icon-btn" onclick="sortTableByPrice()">&#8645; Sort by Tariff (<span id="sortOrderLabel">Low &rarr; High</span>)</button>
+            </div>
+
+            <div class="table-wrap">
+                <table id="tariffTable">
+                    <caption>Official 2026 Guided Package Tariffs (INR per Guest)</caption>
+                    <thead>
+                        <tr>
+                            <th>Package Title</th>
+                            <th class="sortable" onclick="sortTableByPrice()">Duration &#8645;</th>
+                            <th>Core Inclusions &amp; Highlights</th>
+                            <th>Operating Days</th>
+                            <th class="sortable" onclick="sortTableByPrice()">Base Tariff &#8645;</th>
+                            <th>Quick Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tariffBody">
+                        <tr data-price="750">
+                            <td><strong>Heritage Express</strong></td>
+                            <td>4 Hours (Half Day)</td>
+                            <td>Fort Architecture Walk, Stepwell Entry, Traditional Masala Chai</td>
+                            <td><span class="badge-sched">Daily (8 AM / 4 PM)</span></td>
+                            <td><strong style="color:var(--emerald);font-size:1.05rem;">₹750</strong></td>
+                            <td><button type="button" class="btn-emerald" style="padding:7px 14px;font-size:0.82rem;" onclick="selectPackageAndScroll('750')">Select Package</button></td>
+                        </tr>
+                        <tr data-price="1500">
+                            <td><strong>Culture &amp; Culinary Trail</strong></td>
+                            <td>8 Hours (Full Day)</td>
+                            <td>Artisan Village, Wheel Pottery Workshop, Guided Street Food Walk</td>
+                            <td><span class="badge-sched">Tue, Thu, Sat</span></td>
+                            <td><strong style="color:var(--emerald);font-size:1.05rem;">₹1,500</strong></td>
+                            <td><button type="button" class="btn-emerald" style="padding:7px 14px;font-size:0.82rem;" onclick="selectPackageAndScroll('1500')">Select Package</button></td>
+                        </tr>
+                        <tr data-price="2100">
+                            <td><strong>Eco-Adventure &amp; Nature Walk</strong></td>
+                            <td>7 Hours (Full Day)</td>
+                            <td>Wetland Birdwatching, Bamboo Cycling, Farm-to-Table Organic Lunch</td>
+                            <td><span class="badge-sched">Sat &amp; Sun</span></td>
+                            <td><strong style="color:var(--emerald);font-size:1.05rem;">₹2,100</strong></td>
+                            <td><button type="button" class="btn-emerald" style="padding:7px 14px;font-size:0.82rem;" onclick="selectPackageAndScroll('2100')">Select Package</button></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="6">* Automatic 10% Group Discount applied in the booking calculator whenever 5 or more guests are selected.</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             SECTION 4: LIVE COST CALCULATOR, BOOKING FORM & SAVED INQUIRIES
+             ================================================================== -->
+        <section id="booking" class="panel">
+            <div class="section-header">
+                <div>
+                    <span class="section-kicker">Module 2 &amp; 4 • Validation &amp; Dynamic Pricing</span>
+                    <h2>Tour Reservation &amp; Real-Time Cost Calculator</h2>
+                </div>
+                <p>Customize guest counts and sustainable add-ons for an instant itemized quote and digital booking voucher.</p>
+            </div>
+
+            <div class="booking-grid">
+                <form id="reservationForm" action="#" method="post" onsubmit="return processBookingSubmission(event)" novalidate>
+                    <fieldset>
+                        <legend>1. Primary Traveler Information</legend>
+                        <div class="form-row-2">
+                            <div class="field-box">
+                                <label for="travelerName">Full Name *</label>
+                                <input type="text" id="travelerName" name="travelerName" placeholder="e.g., Aarav Sharma" oninput="validateField('travelerName')">
+                                <span class="error-banner" id="err-travelerName">Please enter at least 2 characters for your full name.</span>
+                            </div>
+                            <div class="field-box">
+                                <label for="travelerEmail">Email Address *</label>
+                                <input type="email" id="travelerEmail" name="travelerEmail" placeholder="aarav@example.com" oninput="validateField('travelerEmail')">
+                                <span class="error-banner" id="err-travelerEmail">Please enter a valid email address (name@domain.com).</span>
+                            </div>
+                        </div>
+
+                        <div class="form-row-2" style="margin-bottom: 0;">
+                            <div class="field-box">
+                                <label for="travelerPhone">Mobile Number (10 Digits) *</label>
+                                <input type="tel" id="travelerPhone" name="travelerPhone" maxlength="10" placeholder="9876543210" oninput="validateField('travelerPhone')">
+                                <span class="error-banner" id="err-travelerPhone">Enter an exact 10-digit mobile number without spaces.</span>
+                            </div>
+                            <div class="field-box">
+                                <label for="travelDate">Preferred Travel Date *</label>
+                                <input type="date" id="travelDate" name="travelDate" onchange="validateField('travelDate')">
+                                <span class="error-banner" id="err-travelDate">Please select a valid future date.</span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>2. Package, Group Size &amp; Optional Add-Ons</legend>
+                        <div class="form-row-2">
+                            <div class="field-box">
+                                <label for="pkgDropdown">Select Tour Package *</label>
+                                <select id="pkgDropdown" name="pkgDropdown" onchange="recalculateFare()">
+                                    <option value="750">Heritage Express (₹750 / guest)</option>
+                                    <option value="1500">Culture &amp; Culinary Trail (₹1,500 / guest)</option>
+                                    <option value="2100">Eco-Adventure &amp; Nature Walk (₹2,100 / guest)</option>
+                                </select>
+                            </div>
+                            <div class="field-box">
+                                <label for="guestCountInput">Number of Guests (1–30) *</label>
+                                <div class="guest-stepper">
+                                    <button type="button" class="step-btn" onclick="stepGuests(-1)" aria-label="Decrease Guests">&minus;</button>
+                                    <input type="number" id="guestCountInput" name="guestCountInput" min="1" max="30" value="1" oninput="recalculateFare()" style="text-align:center;font-weight:700;">
+                                    <button type="button" class="step-btn" onclick="stepGuests(1)" aria-label="Increase Guests">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <label style="display:block;font-size:0.86rem;font-weight:600;margin-bottom:6px;">Optional Sustainable Add-Ons (Flat Group Fee):</label>
+                        <div class="addon-checks">
+                            <label class="addon-label">
+                                <span class="addon-left">
+                                    <input type="checkbox" id="optPhotoPass" value="350" onchange="recalculateFare()">
+                                    <span>Sunrise Golden-Hour Photography Access Pass</span>
+                                </span>
+                                <span class="addon-price">+₹350</span>
+                            </label>
+                            <label class="addon-label">
+                                <span class="addon-left">
+                                    <input type="checkbox" id="optCraftKit" value="450" onchange="recalculateFare()">
+                                    <span>Take-Home Artisan Terracotta &amp; Handloom Craft Kit</span>
+                                </span>
+                                <span class="addon-price">+₹450</span>
+                            </label>
+                            <label class="addon-label">
+                                <span class="addon-left">
+                                    <input type="checkbox" id="optFarmLunch" value="250" onchange="recalculateFare()">
+                                    <span>Zero-Waste Organic Farm Refreshment Basket</span>
+                                </span>
+                                <span class="addon-price">+₹250</span>
+                            </label>
+                        </div>
+
+                        <div class="field-box" style="margin-top: 14px;">
+                            <label for="specialNotes">Dietary / Accessibility Notes (Optional)</label>
+                            <textarea id="specialNotes" name="specialNotes" rows="3" placeholder="Let us know about wheelchair access, vegan meals, or pickup preferences..."></textarea>
+                        </div>
+                    </fieldset>
+
+                    <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                        <button type="submit" class="btn-primary" style="flex:2;">Generate Digital Booking Voucher</button>
+                        <button type="reset" class="icon-btn" style="flex:1;justify-content:center;padding:13px;" onclick="resetAllFields()">Reset Form</button>
+                    </div>
+                </form>
+
+                <!-- Live Itemized Cost Breakdown & Saved Inquiries Drawer -->
+                <aside class="estimator-box">
+                    <h3>Itemized Fare Summary</h3>
+                    <div class="bill-line">
+                        <span>Base Package Tariff:</span>
+                        <span id="summaryBase">₹750</span>
+                    </div>
+                    <div class="bill-line">
+                        <span>Selected Add-Ons:</span>
+                        <span id="summaryAddons">₹0</span>
+                    </div>
+                    <div class="bill-line bill-discount" id="summaryDiscountRow">
+                        <span>Group Discount (10% for 5+):</span>
+                        <span id="summaryDiscount">-₹0</span>
+                    </div>
+                    <div class="bill-total">
+                        <span>Final Payable:</span>
+                        <span id="summaryFinal">₹750</span>
+                    </div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:8px;">
+                        Pay directly to your local host at the meeting point. Zero advance fee.
+                    </p>
+
+                    <div class="saved-inquiries">
+                        <div class="saved-header">
+                            <h4>My Saved Inquiries (<span id="savedCount">0</span>)</h4>
+                        </div>
+                        <ul class="saved-list" id="savedInquiriesList">
+                            <li style="color:var(--text-muted);">No saved bookings yet. Submit the form to generate a voucher!</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             SECTION 5: FAQ ACCORDION (<details> & <summary>)
+             ================================================================== -->
+        <section id="faq" class="panel">
+            <div class="section-header">
+                <div>
+                    <span class="section-kicker">Module 2 • Native HTML5 Disclosure Widgets</span>
+                    <h2>Frequently Asked Questions</h2>
+                </div>
+                <p>Click any question below to inspect booking policies, group discounts, and sustainability standards.</p>
+            </div>
+
+            <div class="faq-stack">
+                <details open>
+                    <summary>How is the 10% group discount calculated?</summary>
+                    <div class="faq-body">
+                        Whenever your group size reaches 5 or more guests, the live fare calculator automatically deducts 10% from the base per-person package tariff before adding flat group add-ons.
+                    </div>
+                </details>
+                <details>
+                    <summary>Can I cancel or reschedule my booking after generating a voucher?</summary>
+                    <div class="faq-body">
+                        Yes! You can cancel any saved reservation directly from the "My Saved Inquiries" panel or notify our local office up to 24 hours prior to departure at zero penalty.
+                    </div>
+                </details>
+                <details>
+                    <summary>How does ExploreLocal support UN SDG 8 and SDG 11?</summary>
+                    <div class="faq-body">
+                        ExploreLocal channels 100% of tour fees directly to local craft clusters, certified guides, and community conservation funds—creating dignified local employment (SDG 8) while safeguarding heritage landmarks and urban ecosystems (SDG 11).
+                    </div>
+                </details>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================================
+         MODULE 1, 2 & 5: FOOTER WITH LIVE CLOUD DEPLOYMENT STATUS PANEL
+         ====================================================================== -->
+    <footer id="contact">
+        <div class="footer-cols">
+            <div>
+                <h3>ExploreLocal Heritage Office</h3>
+                <p>Plot 19, Knowledge Park II, Greater Noida, Uttar Pradesh 201306</p>
+                <p>Direct Email: <a href="mailto:info@explorelocaltourism.org">info@explorelocaltourism.org</a></p>
+                <p>Visitor Desk: +91 120 1234567</p>
+            </div>
+
+            <div>
+                <h3>Quick Section Navigation</h3>
+                <p><a href="#about">Mission &amp; 3-Click Trip Matcher</a></p>
+                <p><a href="#attractions">Attraction Explorer &amp; Gallery</a></p>
+                <p><a href="#packages">Tour Packages &amp; Tariff Table</a></p>
+                <p><a href="#booking">Live Cost Calculator &amp; Vouchers</a></p>
+            </div>
+
+            <div>
+                <h3>Module 5: Cloud Deployment &amp; QA</h3>
+                <p>Institutional Partner: <a href="https://www.niet.co.in" target="_blank" rel="noopener noreferrer">NIET Greater Noida</a></p>
+                <div class="deploy-panel">
+                    <div class="status-line">
+                        <span class="pulse-dot"></span>
+                        <span>HTTPS / SSL Edge CDN Active</span>
+                    </div>
+                    <div>W3C HTML5 &amp; CSS3 Validated • Build v3.0</div>
+                    <div id="syncTimestamp" style="color:#94a3b8;margin-top:3px;">Last Sync: Loading...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 ExploreLocal Sustainable Tourism Portal (Topic #142 • SDG 8 &amp; 11)</span>
+            <a href="#top">Back to Top &uarr;</a>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+         MODALS: FULL ITINERARY MODAL, LIGHTBOX GALLERY & DIGITAL BOOKING VOUCHER
+         ====================================================================== -->
+    <!-- 1. Itinerary Details Modal -->
+    <div class="modal-overlay" id="itineraryModal" onclick="if(event.target===this) closeModal('itineraryModal')">
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" onclick="closeModal('itineraryModal')" aria-label="Close Modal">&times;</button>
+            <span class="cat-tag" id="itinCategory">Heritage</span>
+            <h3 id="itinTitle" style="font-size:1.45rem;margin:8px 0;">Experience Title</h3>
+            <p id="itinDesc" style="color:var(--text-muted);font-size:0.92rem;">Overview text</p>
+            <ul class="itinerary-timeline" id="itinSteps"></ul>
+            <button type="button" class="btn-primary" style="width:100%;" onclick="bookFromItinerary()">Book This Experience Now</button>
+        </div>
+    </div>
+
+    <!-- 2. SVG Artwork Lightbox Modal -->
+    <div class="modal-overlay" id="lightboxModal" onclick="if(event.target===this) closeModal('lightboxModal')">
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" onclick="closeModal('lightboxModal')" aria-label="Close Lightbox">&times;</button>
+            <div id="lightboxArtWrap" style="border-radius:12px;overflow:hidden;margin-bottom:14px;border:1px solid var(--border-color);"></div>
+            <h3 id="lbTitle" style="font-size:1.3rem;margin-bottom:6px;">Artwork Title</h3>
+            <p id="lbStory" style="color:var(--text-muted);font-size:0.9rem;margin-bottom:10px;">Story</p>
+            <p id="lbLocation" style="font-size:0.84rem;font-weight:700;color:var(--emerald);">Location</p>
+        </div>
+    </div>
+
+    <!-- 3. Printable Digital Booking Voucher Modal -->
+    <div class="modal-overlay" id="voucherModal" onclick="if(event.target===this) closeModal('voucherModal')">
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" onclick="closeModal('voucherModal')" aria-label="Close Voucher">&times;</button>
+            <div style="text-align:center;margin-bottom:16px;">
+                <span style="display:inline-block;background:var(--emerald-soft);color:var(--emerald);padding:5px 14px;border-radius:999px;font-size:0.78rem;font-weight:800;margin-bottom:6px;">&#10003; Confirmed Eco-Tourism Voucher</span>
+                <h3 style="font-size:1.5rem;">ExploreLocal Digital Pass</h3>
+                <p style="font-size:0.86rem;color:var(--text-muted);">Booking Reference: <strong id="vRefId" style="color:var(--amber);">EXPL-2026-0000</strong></p>
+            </div>
+            <div id="voucherDetails" style="background:var(--bg-subtle);border:1px solid var(--border-color);border-radius:12px;padding:16px;font-size:0.9rem;line-height:1.75;margin-bottom:18px;"></div>
+            <div style="display:flex;gap:10px;">
+                <button type="button" class="btn-emerald" style="flex:1;" onclick="window.print()">&#128424; Print / Save PDF</button>
+                <button type="button" class="btn-primary" style="flex:1;" onclick="closeModal('voucherModal')">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         MODULE 4: VANILLA JAVASCRIPT INTERACTIVITY, CALCULATOR & PERSISTENCE
+         ====================================================================== -->
+    <script>
+        /* Structured Experience Database */
+        const experiencesData = [
+            {
+                category: "Heritage Walks",
+                title: "Historic Fort & Stepwell Walk",
+                desc: "A 4-hour architectural journey through sandstone bastions, acoustic stepwells, and royal gardens led by certified local historians.",
+                pkgValue: "750",
+                location: "Old Heritage Quarter • Meeting Gate #1",
+                story: "Constructed in the 16th century using locally quarried red sandstone, the fort complex showcases ingenious subterranean rainwater harvesting stepwells that still supply community gardens today.",
+                timeline: [
+                    "08:00 AM — Welcome briefing & copper-tumbler herbal tea at Fort Gate",
+                    "08:45 AM — Guided tour of the Royal Courtyard & Acoustic Archways",
+                    "10:15 AM — Descent into the 5-tier Subterranean Stepwell",
+                    "11:30 AM — Rooftop panoramic viewpoint & traditional masala chai"
+                ]
+            },
+            {
+                category: "Artisan Workshops",
+                title: "Culture, Craft & Culinary Trail",
+                desc: "Spend a full day alongside fourth-generation terracotta potters, natural-dye handloom weavers, and heritage street-food chefs.",
+                pkgValue: "1500",
+                location: "Kumbhar Artisan Cluster & Old Bazaar",
+                story: "Home to 64 family workshops, this craft village preserves river-clay wheel pottery and botanical indigo dyeing techniques passed down over four generations.",
+                timeline: [
+                    "09:30 AM — Live wheel-throwing pottery session with master artisans",
+                    "11:45 AM — Natural indigo & marigold textile block-printing demo",
+                    "01:30 PM — Curated regional culinary tasting across 5 heritage stalls",
+                    "04:00 PM — Direct fair-trade artisan cooperative visit"
+                ]
+            },
+            {
+                category: "Eco-Trails",
+                title: "Eco-Nature Reserve & Lake Trail",
+                desc: "An immersive dawn birdwatching walk and bamboo-bicycle circuit through a protected wetland sanctuary with organic farm dining.",
+                pkgValue: "2100",
+                location: "Surajpur Wetland Sanctuary North Gate",
+                story: "This 300-hectare seasonal wetland hosts over 90 species of migratory waterfowl each winter and is maintained under a strict zero-plastic community stewardship charter.",
+                timeline: [
+                    "06:30 AM — Guided binocular birdwatching along the Lotus Marsh",
+                    "08:45 AM — Low-impact bamboo bicycle ride through medicinal flora",
+                    "11:00 AM — Farm-to-table organic lunch harvested on-site",
+                    "01:00 PM — Native sapling plantation pledge & closing debrief"
+                ]
+            }
+        ];
+
+        let activeCategory = "all";
+        let activeItineraryPkg = "750";
+        let priceSortAsc = true;
+        let savedBookings = JSON.parse(localStorage.getItem("exploreLocalBookings") || "[]");
+
+        /* 1. Dark / Light Heritage Theme Toggle */
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.getAttribute("data-theme") === "dark";
+            const nextTheme = isDark ? "light" : "dark";
+            html.setAttribute("data-theme", nextTheme);
+            document.getElementById("themeIcon").innerHTML = nextTheme === "dark" ? "&#9728;" : "&#9790;";
+            document.getElementById("themeText").textContent = nextTheme === "dark" ? "Light Mode" : "Dark Mode";
+        }
+
+        /* 2. Mobile Navigation Drawer */
+        function toggleMobileMenu() {
+            document.getElementById("mainNav").classList.toggle("open");
+        }
+
+        /* 3. Interactive 3-Click Trip Matcher Quiz */
+        let quizChoices = [];
+        function answerQuiz(choice) {
+            quizChoices.push(choice);
+            const qEl = document.getElementById("quizQuestion");
+            const optEl = document.getElementById("quizOptions");
+
+            if (quizChoices.length === 1) {
+                qEl.textContent = "Step 2 of 3: How much time do you have available?";
+                optEl.innerHTML =
+                    '<button type="button" class="quiz-opt-btn" onclick="answerQuiz(\'half\')">&#9201; Half Day (Around 4 Hours)</button>' +
+                    '<button type="button" class="quiz-opt-btn" onclick="answerQuiz(\'full\')">&#9728; Full Day Immersion (7–8 Hours)</button>';
+            } else if (quizChoices.length === 2) {
+                qEl.textContent = "Step 3 of 3: Are you traveling solo or with a group?";
+                optEl.innerHTML =
+                    '<button type="button" class="quiz-opt-btn" onclick="answerQuiz(\'solo\')">&#128100; Solo / Small Group (1–4 Guests)</button>' +
+                    '<button type="button" class="quiz-opt-btn" onclick="answerQuiz(\'group\')">&#128101; Group of 5+ (Unlock 10% Discount)</button>';
+            } else {
+                const interest = quizChoices[0];
+                const isGroup = quizChoices[2] === "group";
+                let recPkg = "750";
+                let recName = "Heritage Express (₹750 / guest)";
+
+                if (interest === "artisans") {
+                    recPkg = "1500";
+                    recName = "Culture & Culinary Trail (₹1,500 / guest)";
+                } else if (interest === "eco") {
+                    recPkg = "2100";
+                    recName = "Eco-Adventure & Nature Walk (₹2,100 / guest)";
+                }
+
+                qEl.innerHTML = "&#10024; Best Match: <strong>" + recName + "</strong>";
+                optEl.innerHTML =
+                    '<button type="button" class="btn-primary" style="width:100%;" onclick="applyQuizResult(\'' + recPkg + '\',' + isGroup + ')">Load Into Calculator</button>' +
+                    '<button type="button" class="quiz-opt-btn" style="text-align:center;" onclick="resetQuiz()">Restart Quiz</button>';
+            }
+        }
+
+        function applyQuizResult(pkgVal, isGroup) {
+            if (isGroup) {
+                document.getElementById("guestCountInput").value = 5;
+            }
+            selectPackageAndScroll(pkgVal);
+        }
+
+        function resetQuiz() {
+            quizChoices = [];
+            document.getElementById("quizQuestion").textContent = "Step 1 of 3: What excites you most when traveling?";
+            document.getElementById("quizOptions").innerHTML =
+                '<button type="button" class="quiz-opt-btn" onclick="answerQuiz(\'heritage\')">&#127984; Ancient forts, royal architecture &amp; history</button>' +
+                '<button type="button" class="quiz-opt-btn" onclick="answerQuiz(\'artisans\')">&#127994; Hands-on pottery, weaving &amp; street food</button>' +
+                '<button type="button" class="quiz-opt-btn" onclick="answerQuiz(\'eco\')">&#127795; Birdwatching, lakes &amp; organic farm lunches</button>';
+        }
+
+        /* 4. Attraction Explorer Filtering (Category + Keyword + Duration) */
+        function setCategoryFilter(cat, btn) {
+            activeCategory = cat;
+            document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+            btn.classList.add("active");
+            applyAttractionFilters();
+        }
+
+        function applyAttractionFilters() {
+            const query = document.getElementById("attractionSearch").value.trim().toLowerCase();
+            const dur = document.getElementById("durationFilter").value;
+            const cards = document.querySelectorAll(".exp-card");
+
+            cards.forEach(card => {
+                const cCat = card.getAttribute("data-category");
+                const cDur = card.getAttribute("data-duration");
+                const text = card.innerText.toLowerCase();
+
+                const matchCat = (activeCategory === "all" || cCat === activeCategory);
+                const matchDur = (dur === "all" || cDur === dur);
+                const matchText = (query === "" || text.includes(query));
+
+                card.style.display = (matchCat && matchDur && matchText) ? "flex" : "none";
+            });
+        }
+
+        /* 5. Itinerary & SVG Lightbox Modals */
+        function openItineraryModal(index) {
+            const item = experiencesData[index];
+            document.getElementById("itinCategory").textContent = item.category;
+            document.getElementById("itinTitle").textContent = item.title;
+            document.getElementById("itinDesc").textContent = item.desc;
+
+            const list = document.getElementById("itinSteps");
+            list.innerHTML = "";
+            item.timeline.forEach(step => {
+                const parts = step.split(" — ");
+                const li = document.createElement("li");
+                li.innerHTML = "<strong>" + parts[0] + "</strong>" + (parts[1] || "");
+                list.appendChild(li);
+            });
+
+            activeItineraryPkg = item.pkgValue;
+            document.getElementById("itineraryModal").style.display = "flex";
+        }
+
+        function bookFromItinerary() {
+            closeModal("itineraryModal");
+            selectPackageAndScroll(activeItineraryPkg);
+        }
+
+        function openLightbox(index) {
+            const item = experiencesData[index];
+            const cardSvg = document.querySelectorAll(".exp-card figure svg")[index].cloneNode(true);
+            cardSvg.style.height = "250px";
+
+            const wrap = document.getElementById("lightboxArtWrap");
+            wrap.innerHTML = "";
+            wrap.appendChild(cardSvg);
+
+            document.getElementById("lbTitle").textContent = item.title;
+            document.getElementById("lbStory").textContent = item.story;
+            document.getElementById("lbLocation").textContent = "Location: " + item.location;
+            document.getElementById("lightboxModal").style.display = "flex";
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = "none";
+        }
+
+        /* 6. Tariff Table Sorting & Quick Selection */
+        function sortTableByPrice() {
+            const tbody = document.getElementById("tariffBody");
+            const rows = Array.from(tbody.querySelectorAll("tr"));
+
+            rows.sort((a, b) => {
+                const pA = parseInt(a.getAttribute("data-price"), 10);
+                const pB = parseInt(b.getAttribute("data-price"), 10);
+                return priceSortAsc ? (pB - pA) : (pA - pB);
+            });
+
+            priceSortAsc = !priceSortAsc;
+            document.getElementById("sortOrderLabel").innerHTML = priceSortAsc ? "Low &rarr; High" : "High &rarr; Low";
+            rows.forEach(row => tbody.appendChild(row));
+        }
+
+        function selectPackageAndScroll(pkgVal) {
+            document.getElementById("pkgDropdown").value = pkgVal;
+            recalculateFare();
+            document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+        }
+
+        /* 7. Dynamic Tour Cost Calculator & Guest Stepper */
+        function stepGuests(delta) {
+            const input = document.getElementById("guestCountInput");
+            let val = parseInt(input.value, 10) || 1;
+            val = Math.min(30, Math.max(1, val + delta));
+            input.value = val;
+            recalculateFare();
+        }
+
+        function recalculateFare() {
+            const tariff = parseFloat(document.getElementById("pkgDropdown").value) || 0;
+            let guests = parseInt(document.getElementById("guestCountInput").value, 10) || 1;
+            if (guests < 1) guests = 1;
+            if (guests > 30) guests = 30;
+
+            const baseTotal = tariff * guests;
+            const discount = (guests >= 5) ? Math.round(baseTotal * 0.10) : 0;
+
+            let addons = 0;
+            if (document.getElementById("optPhotoPass").checked) addons += 350;
+            if (document.getElementById("optCraftKit").checked) addons += 450;
+            if (document.getElementById("optFarmLunch").checked) addons += 250;
+
+            const finalPayable = (baseTotal - discount) + addons;
+
+            document.getElementById("summaryBase").textContent = "₹" + baseTotal.toLocaleString("en-IN");
+            document.getElementById("summaryAddons").textContent = "₹" + addons.toLocaleString("en-IN");
+
+            const discRow = document.getElementById("summaryDiscountRow");
+            if (discount > 0) {
+                discRow.style.display = "flex";
+                document.getElementById("summaryDiscount").textContent = "-₹" + discount.toLocaleString("en-IN");
+            } else {
+                discRow.style.display = "none";
+            }
+
+            document.getElementById("summaryFinal").textContent = "₹" + finalPayable.toLocaleString("en-IN");
+        }
+
+        /* 8. Client-Side Form Validation & Digital Voucher Generation */
+        function validateField(id) {
+            const el = document.getElementById(id);
+            const err = document.getElementById("err-" + id);
+            const val = el.value.trim();
+            let valid = true;
+
+            if (id === "travelerName") {
+                valid = val.length >= 2;
+            } else if (id === "travelerEmail") {
+                valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+            } else if (id === "travelerPhone") {
+                valid = /^[0-9]{10}$/.test(val);
+            } else if (id === "travelDate") {
+                const today = new Date().toISOString().split("T")[0];
+                valid = val !== "" && val >= today;
+            }
+
+            el.classList.toggle("input-err", !valid);
+            err.style.display = valid ? "none" : "block";
+            return valid;
+        }
+
+        function processBookingSubmission(event) {
+            event.preventDefault();
+
+            const v1 = validateField("travelerName");
+            const v2 = validateField("travelerEmail");
+            const v3 = validateField("travelerPhone");
+            const v4 = validateField("travelDate");
+
+            if (!v1 || !v2 || !v3 || !v4) {
+                return false;
+            }
+
+            const name = document.getElementById("travelerName").value.trim();
+            const email = document.getElementById("travelerEmail").value.trim();
+            const phone = document.getElementById("travelerPhone").value.trim();
+            const date = document.getElementById("travelDate").value;
+            const guests = document.getElementById("guestCountInput").value;
+            const pkgSelect = document.getElementById("pkgDropdown");
+            const pkgName = pkgSelect.options[pkgSelect.selectedIndex].text.split(" (")[0];
+            const finalAmount = document.getElementById("summaryFinal").textContent;
+            const refCode = "EXPL-2026-" + Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById("vRefId").textContent = refCode;
+            document.getElementById("voucherDetails").innerHTML =
+                "<p><strong>Primary Traveler:</strong> " + name + "</p>" +
+                "<p><strong>Contact:</strong> +91 " + phone + " &bull; " + email + "</p>" +
+                "<p><strong>Selected Experience:</strong> " + pkgName + "</p>" +
+                "<p><strong>Travel Date &amp; Party:</strong> " + date + " &bull; " + guests + " Guest(s)</p>" +
+                "<p><strong>Estimated Payable at Arrival:</strong> <span style='color:var(--emerald);font-weight:800;font-size:1.05rem;'>" + finalAmount + "</span></p>";
+
+            savedBookings.unshift({
+                id: refCode,
+                name: name,
+                pkg: pkgName,
+                date: date,
+                guests: guests,
+                total: finalAmount
+            });
+            localStorage.setItem("exploreLocalBookings", JSON.stringify(savedBookings));
+            renderSavedInquiries();
+
+            document.getElementById("voucherModal").style.display = "flex";
+            document.getElementById("reservationForm").reset();
+            recalculateFare();
+            return true;
+        }
+
+        function renderSavedInquiries() {
+            const list = document.getElementById("savedInquiriesList");
+            document.getElementById("savedCount").textContent = savedBookings.length;
+
+            if (savedBookings.length === 0) {
+                list.innerHTML = '<li style="color:var(--text-muted);">No saved bookings yet. Submit the form to generate a voucher!</li>';
+                return;
+            }
+
+            list.innerHTML = "";
+            savedBookings.forEach((b, idx) => {
+                const li = document.createElement("li");
+                li.innerHTML =
+                    '<div><strong>' + b.id + '</strong> (' + b.pkg + ')<br><span style="color:var(--text-muted);">' + b.date + ' &bull; ' + b.guests + ' Guests &bull; ' + b.total + '</span></div>' +
+                    '<button type="button" class="btn-del-tiny" onclick="cancelSavedBooking(' + idx + ')">Cancel</button>';
+                list.appendChild(li);
+            });
+        }
+
+        function cancelSavedBooking(index) {
+            savedBookings.splice(index, 1);
+            localStorage.setItem("exploreLocalBookings", JSON.stringify(savedBookings));
+            renderSavedInquiries();
+        }
+
+        function resetAllFields() {
+            setTimeout(() => {
+                recalculateFare();
+                document.querySelectorAll(".error-banner").forEach(el => el.style.display = "none");
+                document.querySelectorAll(".input-err").forEach(el => el.classList.remove("input-err"));
+            }, 30);
+        }
+
+        /* 9. Animated Counters, Scroll Reveal & Scroll-Spy Active Nav */
+        function animateCounters() {
+            document.querySelectorAll(".count-num").forEach(el => {
+                const target = parseInt(el.getAttribute("data-target"), 10);
+                let current = 0;
+                const step = Math.max(1, Math.ceil(target / 40));
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        el.textContent = target + "+";
+                        clearInterval(timer);
+                    } else {
+                        el.textContent = current;
+                    }
+                }, 30);
+            });
+        }
+
+        function handleScrollEffects() {
+            const triggerBottom = window.innerHeight * 0.9;
+            document.querySelectorAll("section.panel").forEach(sec => {
+                if (sec.getBoundingClientRect().top < triggerBottom) {
+                    sec.classList.add("revealed");
+                }
+            });
+
+            let currentId = "";
+            document.querySelectorAll("main section").forEach(sec => {
+                if (window.scrollY >= sec.offsetTop - 150) {
+                    currentId = sec.getAttribute("id");
+                }
+            });
+
+            document.querySelectorAll(".nav-link").forEach(link => {
+                link.classList.remove("active");
+                if (link.getAttribute("href") === "#" + currentId) {
+                    link.classList.add("active");
+                }
+            });
+        }
+
+        window.addEventListener("scroll", handleScrollEffects);
+
+        window.onload = function() {
+            const today = new Date().toISOString().split("T")[0];
+            document.getElementById("travelDate").setAttribute("min", today);
+            document.getElementById("syncTimestamp").textContent = "Last Sync: " + new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+            recalculateFare();
+            renderSavedInquiries();
+            animateCounters();
+            handleScrollEffects();
+        };
+    </script>
+</body>
+</html>
